@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "users": {
+      "title": "User",
+      "description": "User profile and settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "lastLogin": { "type": "string", "format": "date-time" },
+        "role": { "type": "string", "enum": ["user", "admin"] }
+      },
+      "required": ["uid", "email"]
+    },
+    "dietPlans": {
+      "title": "Diet Plan",
+      "description": "Generated 30-day diet plans for users",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "dailyPlans": { "type": "array" },
+        "generalAdvice": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "formData": { "type": "object" }
+      },
+      "required": ["userId", "title", "dailyPlans"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "User profile data"
+    },
+    "/dietPlans/{planId}": {
+      "schema": "dietPlans",
+      "description": "Stored diet plans"
+    }
+  }
+}
